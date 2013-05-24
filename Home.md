@@ -10,4 +10,4 @@ If you see an error on Windows like `Module._extensions[extensions](this,filenam
 
 This should prompt and error to pop up in a new graphical window that presents like library name that is missing like:
 
-<img src="http://f.cl.ly/items/0r0t3k0O2F1S0y1n2n3i/Screen%20Shot%202013-05-23%20at%207.21.42%20PM.png" />
+<img src="dll-error.png" />
