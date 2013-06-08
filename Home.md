@@ -1,1 +1,1 @@
-Welcome to the node-mapnik wiki. See the [page index](https://github.com/mapnik/node-mapnik/wiki/_pages) for all pages.
+Welcome to the node-mapnik wiki. See the [page index](https://github.com/mapnik/node-mapnik/wiki/_pages) for all documents.
