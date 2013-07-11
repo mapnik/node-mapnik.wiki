@@ -26,7 +26,7 @@ If you see an error on like:
 ```
   Module._extensions[extensions](this,filename)
 
-Error: the specified procedur could not be found
+Error: the specified procedure could not be found
 ```
 This means that the module was found but that a symbol/function it references cannot be found, likely because of some stale build.
 
