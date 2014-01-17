@@ -75,3 +75,25 @@ These either mean that critical -I (include) paths are missing from the build or
 export CXXFLAGS=`mapnik-config --cflags`
 npm install mapnik
 ```
+
+**mapnik mapnik::hit_grid::base_mask symbol not found**
+
+You might see an error like:
+
+```
+module.js:356
+  Module._extensions[extension](this, filename);
+                               ^
+Error: dlopen(/Users/dane/projects/node-mapnik/lib/binding/mapnik.node, 1): Symbol not found: __ZN6mapnik8hit_gridIxE9base_maskE
+  Referenced from: /Users/dane/projects/node-mapnik/lib/binding/mapnik.node
+  Expected in: flat namespace
+ in /Users/dane/projects/node-mapnik/lib/binding/mapnik.node
+    at Module.load (module.js:356:32)
+    at Function.Module._load (module.js:312:12)
+    at Module.require (module.js:364:17)
+    at require (module.js:380:17)
+    at Object.<anonymous> (/Users/dane/projects/node-mapnik/lib/mapnik.js:18:14)
+...
+```
+
+This indicates one of two things: either the node-mapnik build missed critical `CXXFLAGS` or you have duplicate mapnik headers on your path and node-mapnik ended up linking to one but compiling against another. The former is the most likely problem and can result from when `mapnik-config --defines` reports `-DBIGINT` but somehow this did not end up in the compile flags when node-mapnik was built, either due to an old-buggy node-gyp version or some problem calling `mapnik-config` from the node-mapnik `binding.gyp`.
