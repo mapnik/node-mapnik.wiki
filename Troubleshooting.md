@@ -97,3 +97,15 @@ Error: dlopen(/Users/dane/projects/node-mapnik/lib/binding/mapnik.node, 1): Symb
 ```
 
 This indicates one of two things: either the node-mapnik build missed critical `CXXFLAGS` or you have duplicate mapnik headers on your path and node-mapnik ended up linking to one but compiling against another. The former is the most likely problem and can result from when `mapnik-config --defines` reports `-DBIGINT` but somehow this did not end up in the compile flags when node-mapnik was built, either due to an old-buggy node-gyp version or some problem calling `mapnik-config` from the node-mapnik `binding.gyp`.
+
+
+Linking error like:
+
+```
+ld: warning: option -s is obsolete and being ignored
+ld: internal error: atom not found in symbolIndex(__ZN5boost16exception_detail20copy_boost_exceptionEPNS_9exceptionEPKS1_) for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [Release/mapnik.node] Error 1
+```
+
+Can be fixed by removing the `-s` stripping.
