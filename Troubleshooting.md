@@ -1,5 +1,42 @@
 ## Installation problems
 
+### dyld: lazy symbol binding failed: Symbol not found:
+
+Users running OS X Mavericks with the latest xcode/clang updates might see an error at startup like:
+
+```
+dyld: lazy symbol binding failed: Symbol not found: __ZN6mapnik15freetype_engine14register_fontsERKSsb
+  Referenced from: /Users/tburke/Projects/edge-tile-server/node_modules/mapnik/lib/_mapnik.node
+  Expected in: dynamic lookup
+
+dyld: Symbol not found: __ZN6mapnik15freetype_engine14register_fontsERKSsb
+  Referenced from: /Users/tburke/Projects/edge-tile-server/node_modules/mapnik/lib/_mapnik.node
+  Expected in: dynamic lookup
+```
+
+This can be fixed by upgrading your `node-mapnik` version or by setting these flags and then re-compiling:
+
+```sh
+export CXXFLAGS="-mmacosx-version-min=10.9"
+export CFLAGS="-mmacosx-version-min=10.9"
+export LDFLAGS="-mmacosx-version-min=10.9"
+```
+
+What these do is force the compiler and linker to prefer linking to `libc++` instead of `libstdc++`. Previous to OS X 10.9 OS X would link by default to `libstdc++` but starting at Mavericks the new default is `libc++`. The becomes problematic because all C++ based libraries `node-mapnik` depends on must link to the same C++ standard library. This error is likely to happen when Mapnik is compiled with default settings (like with `homebrew` or from source): it will properly respect the operating default behavior and will link to `libc++`. (you can check this with `otool -L /usr/local/lib/libmapnik.dylib`). But the problem happens when Node.js enters the mix. Node.js overrides the `mmacosx-version-min` flag and forces `10.5` (https://github.com/joyent/node/blob/c20b209dbb7e2f3ac8a75a8750bc4205d43952c8/common.gypi#L207) which causes node-mapnik to link to `libstdc++`. This is not viable. Setting the above flags fixes this by asking node's build system to allow `node-mapnik` to link against `libc++`.
+
+### ld: internal error: atom not found in symbolIndex
+
+Users running OS X Mavericks with the latest xcode/clang updates might see a linking error like:
+
+```
+ld: warning: option -s is obsolete and being ignored
+ld: internal error: atom not found in symbolIndex(__ZN5boost16exception_detail20copy_boost_exceptionEPNS_9exceptionEPKS1_) for architecture x86_64
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [Release/mapnik.node] Error 1
+```
+
+Can be fixed by upgrading your `node-mapnik` version or manually removing [the `-s` stripping from common.gypi](https://github.com/mapnik/node-mapnik/commit/a730108ddfbbea28b4a8936fc34f15db81420dd6#diff-3c97d28212ec6ec5600be248eb430994) if it exits.
+
 ### cannot find module 'mapnik
 
 If you see an error like `Error: cannot find module 'mapnik'` it means one of three possible things:
@@ -110,17 +147,3 @@ Error: dlopen(/Users/dane/projects/node-mapnik/lib/binding/mapnik.node, 1): Symb
 ```
 
 This indicates one of two things: either the node-mapnik build missed critical `CXXFLAGS` or you have duplicate mapnik headers on your path and node-mapnik ended up linking to one but compiling against another. The former is the most likely problem and can result from when `mapnik-config --defines` reports `-DBIGINT` but somehow this did not end up in the compile flags when node-mapnik was built, either due to an old-buggy node-gyp version or some problem calling `mapnik-config` from the node-mapnik `binding.gyp`.
-
-
-### ld: internal error: atom not found in symbolIndex
-
-Users running OS X Mavericks with the latest xcode/clang updates might see a linking error like:
-
-```
-ld: warning: option -s is obsolete and being ignored
-ld: internal error: atom not found in symbolIndex(__ZN5boost16exception_detail20copy_boost_exceptionEPNS_9exceptionEPKS1_) for architecture x86_64
-clang: error: linker command failed with exit code 1 (use -v to see invocation)
-make: *** [Release/mapnik.node] Error 1
-```
-
-Can be fixed by upgrading your `node-mapnik` version or manually removing [the `-s` stripping from common.gypi](https://github.com/mapnik/node-mapnik/commit/a730108ddfbbea28b4a8936fc34f15db81420dd6#diff-3c97d28212ec6ec5600be248eb430994) if it exits.
