@@ -147,3 +147,22 @@ Error: dlopen(/Users/dane/projects/node-mapnik/lib/binding/mapnik.node, 1): Symb
 ```
 
 This indicates one of two things: either the node-mapnik build missed critical `CXXFLAGS` or you have duplicate mapnik headers on your path and node-mapnik ended up linking to one but compiling against another. The former is the most likely problem and can result from when `mapnik-config --defines` reports `-DBIGINT` but somehow this did not end up in the compile flags when node-mapnik was built, either due to an old-buggy node-gyp version or some problem calling `mapnik-config` from the node-mapnik `binding.gyp`.
+
+## Runtime crashes
+
+### Segfault / Segmentation Fault / EXC_BAD_ACCESS (SIGSEGV)
+
+These indicate a memory error that leads node-mapnik to crash. To find out the exact details of the crash you should find the `backtrace` or `core dump`. On OS X this is easy just open up:
+
+```sh
+open ~/Library/Logs/DiagnosticReports/
+```
+
+You should see some files named like `node_<date>-<some number>_d.crash`. Open up the latest two or three crash logs created and post them to new gists at https://gist.github.com/. Then create a [new node-mapnik issue](https://github.com/mapnik/node-mapnik/issues/new) to share your crashlogs with the developers. A crash like this is bad and should not happen and the developers of node-mapnik really want to hear from you if this happens to ensure it is fixed promptly.
+
+If you have compiled `node-mapnik` from source and hit a crash like this then you can do an extra valuable thing: build in debug mode. You can do this like:
+
+```sh
+npm install mapnik --debug
+```
+Then try to replicate your crash again. If you can still replicate your crash then the new crash logs created in `~/Library/Logs/DiagnosticReports/` will have more detail for the `node-mapnik` developers to see. If you can't replicate your crash anymore then that is interesting information as well to share with the developers.
