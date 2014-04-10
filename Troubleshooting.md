@@ -1,6 +1,13 @@
-## Troubleshooting
+## Installation problems
 
-If you see an error like `Error: cannot find module 'mapnik'` it means that you need to ensure that the `mapnik` folder is in your `node_modules` or otherwise on you `NODE_PATH`.
+### cannot find module 'mapnik
+
+If you see an error like `Error: cannot find module 'mapnik'` it means one of three possible things:
+
+ - You have not actually installed node-mapnik: run `npm install mapnik` or run `npm install` in a directory with a package.json that declares a dependency on `mapnik`.
+ - Mapnik is installed but for some reason (custom node.js configuration) you need to manually ensure that the `mapnik` folder is in your `node_modules` or otherwise on your `NODE_PATH`.
+
+### Symbol mapnik_module not found.
 
 If you see an error like:
 
@@ -12,6 +19,8 @@ Error: Symbol blend_module not found.
 
 Then it indicates you have either forgotten to use the `NODE_MODULE` macro or the name for your module in the `binding.gyp` does not match what is used in the `NODE_MODULE`.
 
+### the specified module cannot be found
+
 If you see an error on like:
 
 ```
@@ -19,7 +28,10 @@ If you see an error on like:
 
 Error: the specified module cannot be found
 ```
+
 This likely means that the module was found but that it cannot be loaded because it is unable to find other dynamic libraries it depends upon.
+
+### the specified procedure could not be found
 
 If you see an error on like:
 
@@ -44,6 +56,7 @@ or:
 
 <img src="http://f.cl.ly/items/2E2M2a2a0n0t0M1i2D1R/Screen%20Shot%202013-07-11%20at%202.53.59%20PM.png" />
 
+### fatal error: 'unicode/unistr.h' file not found
 
 Hitting an error with node v0.6 or v0.8 like:
 
@@ -76,7 +89,7 @@ export CXXFLAGS=`mapnik-config --cflags`
 npm install mapnik
 ```
 
-**mapnik mapnik::hit_grid::base_mask symbol not found**
+### mapnik mapnik::hit_grid::base_mask symbol not found
 
 You might see an error like:
 
@@ -99,7 +112,9 @@ Error: dlopen(/Users/dane/projects/node-mapnik/lib/binding/mapnik.node, 1): Symb
 This indicates one of two things: either the node-mapnik build missed critical `CXXFLAGS` or you have duplicate mapnik headers on your path and node-mapnik ended up linking to one but compiling against another. The former is the most likely problem and can result from when `mapnik-config --defines` reports `-DBIGINT` but somehow this did not end up in the compile flags when node-mapnik was built, either due to an old-buggy node-gyp version or some problem calling `mapnik-config` from the node-mapnik `binding.gyp`.
 
 
-Linking error like:
+### ld: internal error: atom not found in symbolIndex
+
+Users running OS X Mavericks with the latest xcode/clang updates might see a linking error like:
 
 ```
 ld: warning: option -s is obsolete and being ignored
@@ -108,4 +123,4 @@ clang: error: linker command failed with exit code 1 (use -v to see invocation)
 make: *** [Release/mapnik.node] Error 1
 ```
 
-Can be fixed by removing the `-s` stripping.
+Can be fixed by upgrading your `node-mapnik` version or manually removing [the `-s` stripping from common.gypi](https://github.com/mapnik/node-mapnik/commit/a730108ddfbbea28b4a8936fc34f15db81420dd6#diff-3c97d28212ec6ec5600be248eb430994) if it exits.
