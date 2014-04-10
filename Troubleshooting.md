@@ -166,3 +166,7 @@ If you have compiled `node-mapnik` from source and hit a crash like this then yo
 npm install mapnik --debug
 ```
 Then try to replicate your crash again. If you can still replicate your crash then the new crash logs created in `~/Library/Logs/DiagnosticReports/` will have more detail for the `node-mapnik` developers to see. If you can't replicate your crash anymore then that is interesting information as well to share with the developers.
+
+### Segfault with `node::Exit(v8::Arguments const&)` and `__cxa_finalize` and `mapnik::datasource_cache::~datasource_cache()` in the backtrace
+
+If you hit a segfault like https://gist.github.com/springmeyer/10383669 it likely means that your program crashed while exiting. One reason this can happen is that you are testing with `mocha` and using `node-mapnik` and a test seemingly (to mocha) finishes while Mapnik is still doing work in the threadpool. You can avoid this problem by running `mocha --no-exit`.
