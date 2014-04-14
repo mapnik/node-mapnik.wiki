@@ -28,3 +28,5 @@ Returns a new VectorTile object for a given `xyz` [tile uri](http://wiki.openstr
 Get the protobuf-encoded Buffer from the vector tile object. This should then be passed through `zlib.deflate` to compress further before storing or sending over http. Remember to set `content-encoding:deflate` if you want an http client to know to automatically uncompress. Or use `zlib.inflate` to uncompress yourself if working serverside.
 
 TODO (rest of api docs - tracking at https://github.com/mapnik/node-mapnik/issues/235).
+
+You can also take a look at the [node-mapnik typescript definition file](https://github.com/calinseciu/DefinitelyTyped/blob/master/node-mapnik/node-mapnik.d.ts) which offers [intellisense in IDEs](http://stackoverflow.com/questions/22367328/intellisense-and-code-complete-for-definitelytyped-typescript-type-definitions).
