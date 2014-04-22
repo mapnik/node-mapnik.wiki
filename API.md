@@ -8,7 +8,11 @@ Returns a new Map object.
 
 * `srs` *(optional)*: A string. If provided, this sets the Map spatial reference system (aka projection). The format is the proj4 syntax. The default if you do not provide a value is `+proj=longlat +ellps=WGS84 +datum=WGS84 +no_defs` (which is equivalent to the shorthand of `+init=epsg:4326` and comes from [Mapnik core](https://github.com/mapnik/mapnik/blob/e15e64a5a94f65a125368c9eea4393fb04ffbed3/include/mapnik/well_known_srs.hpp#L56)). The most common `srs` for tiled rendering is spherical mercator which is `+proj=merc +a=6378137 +b=6378137 +lat_ts=0.0 +lon_0=0.0 +x_0=0.0 +y_0=0.0 +k=1.0 +units=m +nadgrids=@null +wktext +no_defs +over` (which is equivalent to the shorthand of `+init=epsg:3857`). Note: Mapnik >= 2.2.x has special handling for transforming between these common projections and detects them [here](https://github.com/mapnik/mapnik/blob/e15e64a5a94f65a125368c9eea4393fb04ffbed3/src/well_known_srs.cpp#L39-L50).
 
-## Map#render(surface, options, [callback])
+## Map.fromStringSync(xml, [options])
+
+## Map.fromString(xml, [options], [callback])
+
+## Map#render(surface, [options,] [callback])
 
 Renders the data in the map to a given `surface`. A surface can either be a `mapnik.VectorTile`, a `mapnik.Image`, or a `mapnik.Grid`.
 
@@ -26,6 +30,18 @@ Returns a new VectorTile object for a given `xyz` [tile uri](http://wiki.openstr
 ## VectorTile#getData()
 
 Get the protobuf-encoded Buffer from the vector tile object. This should then be passed through `zlib.deflate` to compress further before storing or sending over http. Remember to set `content-encoding:deflate` if you want an http client to know to automatically uncompress. Or use `zlib.inflate` to uncompress yourself if working serverside.
+
+## new mapnik.Image(width, height)
+
+Create a new image object that can be rendered to.
+
+## Image.encode(format, callback)
+
+Encode an image into a given format, like `'png'` and call callback with `(err, result)`.
+
+## Image.encodeSync(format)
+
+Encode an image into a given format, like `'png'` and return buffer of data.
 
 TODO (rest of api docs - tracking at https://github.com/mapnik/node-mapnik/issues/235).
 
