@@ -31,6 +31,25 @@ Returns a new VectorTile object for a given `xyz` [tile uri](http://wiki.openstr
 
 Get the protobuf-encoded Buffer from the vector tile object. This should then be passed through `zlib.deflate` to compress further before storing or sending over http. Remember to set `content-encoding:deflate` if you want an http client to know to automatically uncompress. Or use `zlib.inflate` to uncompress yourself if working serverside.
 
+## VectorTile#query(lon,lat,options)
+
+Query the features inside a vector tile by lon/lat. Returns an array of one or more mapnik.Feature objects or an empty array if no features intersect with the lon/lat.
+
+Arguments:
+
+* `lon`: A longitude value in degrees (WGS 84 coordinate system)
+
+* `lat`: A latitude value in degrees (WGS 84 coordinate system)
+
+Options:
+
+* `tolerance`: A value that should be 0 or greater to determine if the lon/lat is nearby a geometry. For example if a point is at -1,-1 and your lon/lat is -2,-2 then a `tolerance` of 1 would encourage a match. Tolerance is supported for lines and points but not for polygons meaning that only lon/lat that fall directly inside a polygon will match
+
+* `layer`: Pass a layer name to restrict the query results to a single layer in the vector tile. Get all possible layer names in the vector tile with `VectorTile.names()`.
+
+The mapnik.Feature objects returned have two extra special properties attached:
+ - `layer`: the name of the layer the feature came from
+-  `distance`: the distance from the query lon/lat to the features geometry that was encountered. This value is in meters based on the spherical mercator coordinate system. It represents the distance to the first geometry encountered so for multipart geometries it may not be the closed of all geometries. For polygons the value with always be 0 because only lon/lat values fully within polygons are matched.
 ## new mapnik.Image(width, height)
 
 Create a new image object that can be rendered to.
