@@ -49,7 +49,8 @@ Options:
 
 The mapnik.Feature objects returned have two extra special properties attached:
  - `layer`: the name of the layer the feature came from
--  `distance`: the distance from the query lon/lat to the features geometry that was encountered. This value is in meters based on the spherical mercator coordinate system. It represents the distance to the first geometry encountered so for multipart geometries it may not be the closed of all geometries. For polygons the value with always be 0 because only lon/lat values fully within polygons are matched.
+ -  `distance`: the distance from the query lon/lat to the features geometry that was encountered. This value is in meters based on the spherical mercator coordinate system. It represents the distance to the first geometry encountered so for multipart geometries it may not be the closed of all geometries. For polygons the value with always be 0 because only lon/lat values fully within polygons are matched.
+
 ## new mapnik.Image(width, height)
 
 Create a new image object that can be rendered to.
