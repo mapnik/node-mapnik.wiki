@@ -16,9 +16,11 @@ Returns a new Map object.
 
 Renders the data in the map to a given `surface`. A surface can either be a `mapnik.VectorTile`, a `mapnik.Image`, or a `mapnik.Grid`.
 
-## new mapnik.VectorTile(z, x, y);
+## new mapnik.VectorTile(z, x, y, options);
 
 Returns a new VectorTile object for a given `xyz` [tile uri](http://wiki.openstreetmap.org/wiki/Slippy_map_tilenames). The assumed projection of the data is [Spherical Mercator](http://en.wikipedia.org/wiki/Mercator_projection). Learn more about tile addressing at [Maptiler.org](http://www.maptiler.org/google-maps-coordinates-tile-bounds-projection/).
+
+Arguments:
 
 * `z`: An integer zoom level.  
 
@@ -26,6 +28,11 @@ Returns a new VectorTile object for a given `xyz` [tile uri](http://wiki.openstr
 
 * `y`: An integer y coordinate. 
 
+Options (available in node-mapnik > =1.4.3):
+
+* `width`: An integer height for the tile. Defaults to 256. Not recommended to alter this default.
+
+* `height`: An integer height for the tile. Defaults to 256. Not recommended to alter this default.
 
 ## VectorTile#getData()
 
