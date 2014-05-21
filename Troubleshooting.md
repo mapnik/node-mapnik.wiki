@@ -66,7 +66,15 @@ If you see an error on like:
 Error: the specified module cannot be found
 ```
 
-This likely means that the module was found but that it cannot be loaded because it is unable to find other dynamic libraries it depends upon.
+This likely means that the module was found but that it cannot be loaded because it is unable to find other dynamic libraries (dlls) it depends upon. This is likely due to a missing C++ runtime and can be fixed by downloading and installing http://www.microsoft.com/en-us/download/details.aspx?id=40784.
+
+A way to figure out which library specifically is missing is to use python's `ctypes` module to import the node module like:
+
+    $ python
+    >>> import ctypes
+    >>> ctypes.CDLL('./lib/binding/mapnik.node')
+
+This should prompt an error that should provide more details.
 
 ### the specified procedure could not be found
 
@@ -79,13 +87,13 @@ Error: the specified procedure could not be found
 ```
 This means that the module was found but that a symbol/function it references cannot be found, likely because of some stale build.
 
- A nice way to figure out which module or symbol is missing is to use python's `ctypes` module to import the node module like:
+A way to figure out which module or symbol is missing is to use python's `ctypes` module to import the node module like:
 
     $ python
     >>> import ctypes
-    >>> ctypes.CDLL('./lib/_mapnik.node')
+    >>> ctypes.CDLL('./lib/binding/mapnik.node')
 
-This should prompt and error to pop up in a new graphical window that presents like library name that is missing like:
+This should prompt an error to pop up in a new graphical window that presents like library symbol name that is missing like:
 
 <img src="dll-error.png" />
 
