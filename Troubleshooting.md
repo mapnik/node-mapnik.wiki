@@ -154,8 +154,13 @@ Error: dlopen(/Users/dane/projects/node-mapnik/lib/binding/mapnik.node, 1): Symb
 ...
 ```
 
-This indicates one of two things: either the node-mapnik build missed critical `CXXFLAGS` or you have duplicate mapnik headers on your path and node-mapnik ended up linking to one but compiling against another. The former is the most likely problem and can result from when `mapnik-config --defines` reports `-DBIGINT` but somehow this did not end up in the compile flags when node-mapnik was built, either due to an old-buggy node-gyp version or some problem calling `mapnik-config` from the node-mapnik `binding.gyp`.
+This indicates one of three things:
 
+1) Your Mapnik was not build with -DGRID_RENDERER so it missing support for rendering utf8grids, which node-mapnik requires.
+
+2) The node-mapnik build missed critical `CXXFLAGS`. This can result when `mapnik-config --defines` reports `-DBIGINT` but somehow this does not end up in the compile flags either due to an old-buggy node-gyp version or some problem calling `mapnik-config` from the node-mapnik `binding.gyp`.
+
+3) You have duplicate mapnik headers on your path and node-mapnik ended up linking to one but compiling against another. 
 ## Runtime crashes
 
 ### Segfault / Segmentation Fault / EXC_BAD_ACCESS (SIGSEGV)
