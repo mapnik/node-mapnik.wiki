@@ -12,7 +12,7 @@ Returns a new Map object.
 
 ## Map.fromString(xml, [options], [callback])
 
-## Map#render(surface, [options,] [callback])
+## Map.render(surface, [options,] [callback])
 
 Renders the data in the map to a given `surface`. A surface can either be a `mapnik.VectorTile`, a `mapnik.Image`, or a `mapnik.Grid`.
 
@@ -73,3 +73,19 @@ Encode an image into a given format, like `'png'` and return buffer of data.
 TODO (rest of api docs - tracking at https://github.com/mapnik/node-mapnik/issues/235).
 
 You can also take a look at the [node-mapnik typescript definition file](https://github.com/calinseciu/DefinitelyTyped/blob/master/node-mapnik/node-mapnik.d.ts) which offers [intellisense in IDEs](http://stackoverflow.com/questions/22367328/intellisense-and-code-complete-for-definitelytyped-typescript-type-definitions).
+
+## Image.compare(image,options)
+
+Available in >= 1.4.7.
+
+Compare the pixels of one image to the pixels of another. Returns the number of pixels that are different. So, if the images are identical then it returns `0`. And if the images share no common pixels it returns the total number of pixels in an image which is equivalent to `im.width()*im.height()`.
+
+Arguments:
+
+* `image`: An image instance to compare to.
+
+Options:
+
+* `threshold`: A value that should be 0 or greater to determine if the pixels match. Defaults to 16 which means that `rgba(0,0,0,0` would be considered the same as `rgba(15,15,15,0)`.
+
+* `alpha`: Boolean that can be set to `false` so that alpha is ignored in the comparison. Default is `true` which means that alpha is considered in the pixel comparison along with the rgb channels.
