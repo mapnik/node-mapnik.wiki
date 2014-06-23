@@ -86,6 +86,6 @@ Arguments:
 
 Options:
 
-* `threshold`: A value that should be 0 or greater to determine if the pixels match. Defaults to 16 which means that `rgba(0,0,0,0` would be considered the same as `rgba(15,15,15,0)`.
+* `threshold`: A value that should be 0 or greater to determine if the pixels match. Defaults to 16 which means that `rgba(0,0,0,0)` would be considered the same as `rgba(15,15,15,0)`.
 
 * `alpha`: Boolean that can be set to `false` so that alpha is ignored in the comparison. Default is `true` which means that alpha is considered in the pixel comparison along with the rgb channels.
