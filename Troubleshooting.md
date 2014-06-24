@@ -183,3 +183,7 @@ Then try to replicate your crash again. If you can still replicate your crash th
 ### Segfault with `node::Exit(v8::Arguments const&)` and `__cxa_finalize` and `mapnik::datasource_cache::~datasource_cache()` in the backtrace
 
 If you hit a segfault like https://gist.github.com/springmeyer/10383669 it likely means that your program crashed while exiting. One reason this can happen is that you are testing with `mocha` and using `node-mapnik` and a test seemingly (to mocha) finishes while Mapnik is still doing work in the threadpool. Mocha may be exiting early because of a bug in your tests or your javascript code whereby you are returning too early from a callback. But this still should not crash! If you are hitting this situation you can likely avoid the crash problem by running `mocha` with the `--no-exit` option.
+
+### Raster access crashes
+
+If you see `ERROR 6: Attempt to call SetGeoTransform() on a read-only GeoTIFF file.` it likely means that Mapnik was build incorrectly against GDAL or the Mapnik `gdal.input` is linked incorrect and can only be fixed by a clean re-install.
