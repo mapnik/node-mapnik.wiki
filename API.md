@@ -75,7 +75,7 @@ Options:
 * `fields`: An array of strings for the field to be queried within a specific layer.
 
 
-The response has contains two main objects: `hits` and `features`. The number of `hits` returned will correspond to the number of lat lngs queried and will be returned in the order of the query. Each hit returns 1) a `distance` and a `feature_id`. The `distance` is number of meters the queried latlng is from the object in the vector tile. The `feature_id` is the corresponding object in `features` object. 
+The response has contains two main objects: `hits` and `features`. The number of `hits` returned will correspond to the number of lat lngs queried and will be returned in the order of the query. Each hit returns 1) a `distance` and a 2) `feature_id`. The `distance` is number of meters the queried latlng is from the object in the vector tile. The `feature_id` is the corresponding object in `features` object. 
 
 The values for the query is contained in the `features` object. Use `attributes()` to extract a value.
 
