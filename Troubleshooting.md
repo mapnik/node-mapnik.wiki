@@ -161,6 +161,18 @@ This indicates one of three things:
 2) The node-mapnik build missed critical `CXXFLAGS`. This can result when `mapnik-config --defines` reports `-DBIGINT` but somehow this does not end up in the compile flags either due to an old-buggy node-gyp version or some problem calling `mapnik-config` from the node-mapnik `binding.gyp`.
 
 3) You have duplicate mapnik headers on your path and node-mapnik ended up linking to one but compiling against another. 
+
+
+### Symbol not found: HandleScope
+
+```
+dyld: lazy symbol binding failed: Symbol not found: __ZN2v811HandleScopeC1Ev
+  Referenced from: /Users/dane/projects/node-mapnik/lib/binding/node-v11-darwin-x64/mapnik.node
+  Expected in: flat namespace
+```
+
+This indicates node-mapnik was compiled with `-flto` or `-fdata-sections -Wl,--gc-sections` which is not supported by node.js currently: https://github.com/joyent/node/pull/4274
+
 ## Runtime crashes
 
 ### Segfault / Segmentation Fault / EXC_BAD_ACCESS (SIGSEGV)
