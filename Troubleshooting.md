@@ -171,7 +171,7 @@ dyld: lazy symbol binding failed: Symbol not found: __ZN2v811HandleScopeC1Ev
   Expected in: flat namespace
 ```
 
-This indicates node-mapnik was compiled with `-flto` or `-fdata-sections -Wl,--gc-sections` which is not supported by node.js currently: https://github.com/joyent/node/pull/4274
+This can happen if node was compiled with `-fvisibility=hidden` which appears not to be supported currently: https://github.com/joyent/node/pull/4274. Note: I've found that `-fvisibility=hidden` and/or `-flto` work fine when compiling node-mapnik and node itself: its just that when node is compiled with `-fvisibility=hidden` then this breaks node-mapnik (and likely all c++ addons).
 
 ## Runtime crashes
 
