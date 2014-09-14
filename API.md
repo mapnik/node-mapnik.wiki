@@ -12,6 +12,12 @@ Returns a new Map object.
 
 ## Map.fromString(xml, [options], [callback])
 
+Options:
+
+* `strict`: A boolean to indicate that path related errors should be raised on XML parsing. Default: false.
+
+* `base`: A filepath (string) for Mapnik to resolve paths upon. Default: null.
+
 ## Map.render(surface, [options,] [callback])
 
 Renders the data in the map to a given `surface`. A surface can either be a `mapnik.VectorTile`, a `mapnik.Image`, or a `mapnik.Grid`.
