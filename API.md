@@ -40,6 +40,26 @@ Options (available in node-mapnik > =1.4.3):
 
 * `height`: An integer height for the tile. Defaults to 256. Not recommended to alter this default.
 
+## VectorTile.render(map, surface, [options] [callback])
+
+Renders the data in the map to a given `surface`. A surface can either be a `mapnik.Image`, a `mapnik.Grid`, or (experimentally) a `mapnik.CairoSurface`.
+
+Options are:
+
+* `z`: An integer zoom level. If provided this overrides the zoom level used for rendering that would otherwise be inherited from the `VectorTile` instance being used to render
+
+* `x`: An integer x coordinate. If provided this overrides the zoom level used for rendering that would otherwise be inherited from the `VectorTile` instance being used to render 
+
+* `y`: An integer y coordinate. If provided this overrides the zoom level used for rendering that would otherwise be inherited from the `VectorTile` instance being used to render
+
+* `variables`: Mapnik 3.x ONLY: A javascript object containing key value pairs that should be passed into Mapnik as variables for rendering and for datasource queries. For example if you passed `vtile.render(map,image,{ variables : {zoom:1} },cb)` then the `@zoom` variable would be usable in Mapnik symbolizers like `line-width:"@zoom"` and as a token in Mapnik `postgis` sql sub-selects like `(select * from table where some_field > @zoom) as tmp`.
+
+* `buffer_size`: An integer buffer size to use for rendering.
+
+* `scale`: An floating point scale factor size to use for rendering.
+
+* `scale_denominator`: An floating point scale_denominator to be used by Mapnik when matching zoom filters. If provided this overrides the auto-calculated `scale_denominator` that is based on the map dimensions and bbox. Do not set this option unless you know what it means.
+
 ## VectorTile#getData()
 
 Get the protobuf-encoded Buffer from the vector tile object. This should then be passed through `zlib.deflate` to compress further before storing or sending over http. Remember to set `content-encoding:deflate` if you want an http client to know to automatically uncompress. Or use `zlib.inflate` to uncompress yourself if working serverside.
