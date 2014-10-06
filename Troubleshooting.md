@@ -1,5 +1,17 @@
 ## Installation problems
 
+### /usr/lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.18' not found
+
+This likely means that a node-mapnik binary built on ubuntu precise + g++ 4.8 needs an upgraded libstdc++ to run on ubuntu precise:
+
+  sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+  sudo apt-get update -q
+  sudo apt-get install -y libstdc++
+
+### /usr/lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.20' not found
+
+This likely means that a node-mapnik binary built on ubuntu trusty will only run on ubuntu trusty and above, so the only solution is to upgrade to at least trusty.
+
 ### dyld: lazy symbol binding failed: Symbol not found:
 
 Users running OS X Mavericks with the latest xcode/clang updates might see an error at startup like:
