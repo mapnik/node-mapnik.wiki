@@ -4,9 +4,9 @@
 
 This likely means that a node-mapnik binary built on ubuntu precise + g++ 4.8 needs an upgraded libstdc++ to run on ubuntu precise:
 
-  sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
-  sudo apt-get update -q
-  sudo apt-get install -y libstdc++
+    sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+    sudo apt-get update -q
+    sudo apt-get install -y libstdc++
 
 ### /usr/lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.20' not found
 
