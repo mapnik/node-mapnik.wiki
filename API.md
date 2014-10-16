@@ -170,6 +170,14 @@ Example Response:
 
 Create a new image object that can be rendered to.
 
+## Image.width()
+
+Returns the width of the image in pixels
+
+## Image.height()
+
+Returns the height of the image in pixels
+
 ## Image.encode(format, callback)
 
 Encode an image into a given format, like `'png'` and call callback with `(err, result)`.
