@@ -1,5 +1,13 @@
 ## Installation problems
 
+### error MSB3428: Could not load the Visual C++ component "VCBuild.exe"
+
+```
+MSBUILD : error MSB3428: Could not load the Visual C++ component "VCBuild.exe". To fix this, 1) install the .NET Framework 2.0 SDK, 2) install Microsoft Visual
+```
+
+This likely means you need to pass `--msvs_version=2013` to npm/node-gyp.
+
 ### /usr/lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.18' not found
 
 This likely means that a node-mapnik binary built on ubuntu precise + g++ 4.8 needs an upgraded libstdc++ to run on ubuntu precise:
