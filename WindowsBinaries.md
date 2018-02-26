@@ -1,3 +1,5 @@
+**PLEASE NOTE THIS IS OLD AND DEPRECIATED DOCUMENTATION**
+
 How node-mapnik windows binaries work:
 
 ## node-mapnik 3.x
