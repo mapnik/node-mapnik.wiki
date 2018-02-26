@@ -1,5 +1,7 @@
 **PLEASE NOTE THIS IS OLD AND DEPRECIATED DOCUMENTATION**
 
+Please see: https://github.com/mapnik/node-mapnik/issues/848
+
 How node-mapnik windows binaries work:
 
 ## node-mapnik 3.x
